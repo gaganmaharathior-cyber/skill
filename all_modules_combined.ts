@@ -123,7 +123,7 @@ export interface ComponentNode {
   children?: ComponentNode[];
 }
 
-export class StudentAttendanceTrackerState {
+export class StudentAttendanceTrackerState2 {
   private count: number = 0;
   private status: string = 'Pending Verification';
 
@@ -504,8 +504,7 @@ export interface PaginatedResult<T> {
   pageSize: number;
   totalPages: number;
 }
-
-export class GenericRepository<T extends Identifiable> {
+export class GenericRepository2<T extends Identifiable> {
   private collection: T[] = [];
 
   constructor(initialData: T[] = []) {
@@ -568,7 +567,7 @@ console.log('(Extends Modules 01-04 + Zero Duplication Across Entities)');
 console.log('='.repeat(75));
 
 // 1. Instantiating Generic Repository for Students
-const studentRepo = new GenericRepository<StudentEntity>([
+const studentRepo = new GenericRepository2<StudentEntity>([
   { id: '1JS23CS001', name: 'Aditya Rao', department: 'CSE', cgpa: 9.15 },
   { id: '1JS23CS002', name: 'Bhavana S', department: 'CSE', cgpa: 8.85 },
   { id: '1JS23CS003', name: 'Chetan Kumar', department: 'AI & DS', cgpa: 8.42 },
@@ -582,7 +581,7 @@ console.log(`Page ${studentPage1.currentPage} of ${studentPage1.totalPages} (Tot
 studentPage1.items.forEach(s => console.log(`  • [${s.id}] ${s.name} (${s.department}) - CGPA: ${s.cgpa}`));
 
 // 2. Instantiating EXACT SAME Generic Repository for Courses!
-const courseRepo = new GenericRepository<CourseEntity>([
+const courseRepo = new GenericRepository2<CourseEntity>([
   { id: '21CS32', title: 'Data Structures and Applications', credits: 4, instructor: 'Dr. Ramesh K' },
   { id: '21CS33', title: 'Analog and Digital Electronics', credits: 3, instructor: 'Prof. Suresh B' },
   { id: '21CS34', title: 'Computer Organization & Architecture', credits: 3, instructor: 'Dr. Priya M' }
@@ -1032,10 +1031,11 @@ export class GenericRepository<T extends Identifiable> {
 
   public paginate(page: number, pageSize: number): PaginatedResult<T> {
     const startIndex = (page - 1) * pageSize;
-    return {
+      return {
       items: this.items.slice(startIndex, startIndex + pageSize),
       totalCount: this.items.length,
       currentPage: page,
+      pageSize: pageSize,
       totalPages: Math.ceil(this.items.length / pageSize)
     };
   }
@@ -1045,7 +1045,7 @@ export class GenericRepository<T extends Identifiable> {
   }
 }
 
-// [Mod 08]: Git Commit Contract
+// [Moreturnd 08]: Git Commit Contract
 export interface GitCommit {
   hash: string;
   message: string;
@@ -1071,7 +1071,7 @@ async function runDay1Capstone() {
 
   // --- STAGE 1: DATA CORE (Modules 01 - 05) ---
   console.log('\n--- [STAGE 1] INGESTING TYPED STUDENT REPOSITORY (MODS 01-05) ---');
-  const repo = new GenericRepository<Student>([
+  const repo = new GenericRepository2<Student>([
     { id: '1JS23CS001', name: 'Aditya Rao', department: 'CSE', attendance: 'PRESENT', cgpa: 9.15 },
     { id: '1JS23CS002', name: 'Bhavana S', department: 'CSE', attendance: 'PRESENT', cgpa: 8.85 },
     { id: '1JS23CS003', name: 'Chetan Kumar', department: 'AI & DS', attendance: 'EXCUSED', cgpa: 8.42 },
@@ -1100,7 +1100,7 @@ async function runDay1Capstone() {
 
   // --- STAGE 4: GIT COMMIT HISTORY (Module 08) ---
   console.log('\n--- [STAGE 4] CONVENTIONAL GIT RELEASE COMMITS (MOD 08) ---');
-  const commits: GitCommit[] = [
+  const commits: { hash: string; message: string; branch: string }[] = [
     { hash: 'a1b2c3d', message: 'feat(tracker): implement student attendance tracker (Mod 01)', branch: 'main' },
     { hash: 'e4f5g6h', message: 'feat(directory): add immutable student roster (Mod 02)', branch: 'main' },
     { hash: 'i7j8k9l', message: 'feat(async): connect cloud REST APIs with error boundaries (Mod 03)', branch: 'main' },
