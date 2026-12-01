@@ -1136,11 +1136,11 @@ async function runDay1Capstone() {
   console.log('dist/index.html                           0.47 kB │ gzip:  0.32 kB');
   console.log('dist/assets/index-CwcsqkAR.css            0.68 kB │ gzip:  0.42 kB');
   console.log('dist/assets/index-C5oalbLK.js         1,248.80 kB │ gzip: 241.07 kB');
-  console.log('✓ Build Time: 4.03s &bull; Type-Checked &bull; CDN Cache Ready');
+  console.log('✓ Build Time: 4.03s . Type-Checked . CDN Cache Ready');
 
   console.log('\n' + '='.repeat(80));
   console.log('🏆 10/10 MODULES MASTERED: DAY 1 CODE DEFENSE PASSED WITH DISTINCTION!');
   console.log('='.repeat(80) + '\n');
 }
 
-runDay1Capstone();
+runModule03().then(() => runDay1Capstone());
